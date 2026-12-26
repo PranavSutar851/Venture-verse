@@ -46,7 +46,7 @@ export function ChatBot() {
     {
       id: "1",
       content:
-        "Hi! I'm Vera, your AI-powered VentureVerse assistant! 🚀 I can analyze your ideas, predict success rates, provide market insights, and help you improve your pitch. How can I help you today?",
+        "Hi! I'm Vera, your VentureVerse startup assistant! 🚀I'm currently running in demo mode. I can help you explore startup ideas, structure your pitch, and understand whatmakes a business idea worth investigating. What are you working on today?",
       sender: "bot",
       timestamp: new Date(),
       type: "text",
@@ -527,7 +527,7 @@ export function ChatBot() {
           </div>
           <p className="text-xs text-gray-500 mt-2 text-center">
             <Zap className="w-3 h-3 inline mr-1" />
-            Powered by VentureAI - Advanced startup intelligence
+            Powered by VentureAI - Startup Assistant (Demo Mode)
           </p>
         </div>
       </CardContent>

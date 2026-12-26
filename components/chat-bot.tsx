@@ -46,7 +46,7 @@ export function ChatBot() {
     {
       id: "1",
       content:
-        "Hi! I'm Vera, your VentureVerse startup assistant! 🚀I'm currently running in demo mode. I can help you explore startup ideas, structure your pitch, and understand whatmakes a business idea worth investigating. What are you working on today?",
+        "Hi! I'm Vera, your VentureVerse startup assistant! 🚀 I'm currently running in demo mode. I can help you explorestartup ideas, structure your pitch, and understand what makes a business idea worth investigating. What are you working on today?",
       sender: "bot",
       timestamp: new Date(),
       type: "text",

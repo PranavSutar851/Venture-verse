@@ -152,7 +152,7 @@ export function IdeaSubmissionForm() {
 
             <h1 className="text-4xl font-bold mb-4">Congratulations! 🎉</h1>
             <p className="text-xl text-gray-600 mb-8">
-              Your startup idea "{formData.ideaName}" has been successfully submitted to VentureVerse!
+              Your startup idea &quot;{formData.ideaName}&quot; has been successfully submitted to VentureVerse!
             </p>
 
             <Card className="mb-8">
@@ -360,14 +360,33 @@ export function IdeaSubmissionForm() {
                 <div className="space-y-4">
                   <div>
                     <Label htmlFor="pitchDeck">Pitch Deck (Optional)</Label>
-                    <div className="border-2 border-dashed border-gray-300 rounded-lg p-6 text-center">
+                   <div className="border-2 border-dashed border-gray-300 rounded-lg p-6 text-center">
                       <Upload className="w-12 h-12 text-gray-400 mx-auto mb-4" />
+
                       <p className="text-gray-600 mb-2">Drag and drop your pitch deck here, or click to browse</p>
-                      <p className="text-sm text-gray-500 mb-4">Supported formats: PDF, PPT, PPTX (Max 10MB)</p>
-                      <Button variant="outline">
+
+                      <p className="text-sm text-gray-500 mb-4"> Supported formats: PDF, PPT, PPTX (Max 10MB) </p>
+
+                      <input
+                        id="pitchDeck"
+                        type="file"
+                        accept=".pdf,.ppt,.pptx"
+                        className="hidden"
+                        onChange={(e) => {
+                          const file = e.target.files?.[0]
+                          if (file) handleFileUpload(file)
+                        }}
+                      />
+
+                      <Button
+                        type="button"
+                        variant="outline"
+                        onClick={() => document.getElementById("pitchDeck")?.click()}
+                      >
                         <FileText className="w-4 h-4 mr-2" />
                         Choose File
                       </Button>
+
                       {formData.pitchDeck && (
                         <Badge className="mt-2" variant="secondary">
                           {formData.pitchDeck.name}

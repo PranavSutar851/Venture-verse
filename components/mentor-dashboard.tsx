@@ -179,7 +179,7 @@ export function MentorDashboard() {
     }
   }
 
-  const submitFeedback = (ideaId: string) => {
+  const submitFeedback = () => {
     if (!feedbackText.trim() || !readinessRating) {
       toast({
         title: "Missing Information",
@@ -199,7 +199,7 @@ export function MentorDashboard() {
     setReadinessRating("")
   }
 
-  const markAsInvestorReady = (ideaId: string) => {
+  const markAsInvestorReady = () => {
     // In real app, this would update the backend
     toast({
       title: "Marked as Investor Ready! 🚀",
@@ -408,7 +408,7 @@ export function MentorDashboard() {
                           <Button
                             size="sm"
                             className="bg-gradient-to-r from-green-600 to-blue-600"
-                            onClick={() => markAsInvestorReady(idea.id)}
+                            onClick={() => markAsInvestorReady()}
                           >
                             <CheckCircle className="w-4 h-4 mr-2" />
                             Mark as Investor Ready
@@ -538,7 +538,7 @@ export function MentorDashboard() {
                 {/* Submit Buttons */}
                 <div className="flex space-x-4">
                   <Button
-                    onClick={() => submitFeedback("selected-idea")}
+                    onClick={() => submitFeedback()}
                     className="bg-gradient-to-r from-blue-600 to-purple-600"
                   >
                     <Send className="w-4 h-4 mr-2" />

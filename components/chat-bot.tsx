@@ -21,14 +21,6 @@ import {
   Zap,
 } from "lucide-react"
 
-interface Message {
-  id: string
-  content: string
-  sender: "user" | "bot"
-  timestamp: Date
-  type?: "text" | "insight" | "prediction" | "analysis"
-  data?: any
-}
 
 interface IdeaAnalysis {
   score: number
@@ -38,6 +30,36 @@ interface IdeaAnalysis {
   competitiveAdvantage: number
   fundingReadiness: number
   recommendations: string[]
+}
+
+interface PredictionData {
+  successRate: number
+  timeToFunding: string
+  expectedFunding: string
+  keyFactors: string[]
+}
+
+interface MarketInsights {
+  marketSize: string
+  growthRate: string
+  topTrends: string[]
+  keyPlayers: string[]
+  opportunities: string[]
+}
+
+type ChatMessageData =
+  | IdeaAnalysis
+  | PredictionData
+  | MarketInsights
+  | Record<string, unknown>
+
+interface Message {
+  id: string
+  content: string
+  sender: "user" | "bot"
+  timestamp: Date
+  type?: "text" | "insight" | "prediction" | "analysis"
+  data?: ChatMessageData
 }
 
 export function ChatBot() {
@@ -320,7 +342,7 @@ export function ChatBot() {
     }
 
     if (message.type === "prediction" && message.data) {
-      const prediction = message.data
+      const prediction = message.data as PredictionData
       return (
         <div className="space-y-4">
           <p className="text-sm">{message.content}</p>
@@ -362,7 +384,7 @@ export function ChatBot() {
     }
 
     if (message.type === "insight" && message.data) {
-      const insights = message.data
+      const insights = message.data as MarketInsights
       return (
         <div className="space-y-4">
           <p className="text-sm">{message.content}</p>

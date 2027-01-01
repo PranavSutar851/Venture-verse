@@ -8,6 +8,7 @@ import { Input } from "@/components/ui/input"
 import { Rocket, Globe, Users, TrendingUp, Star, Lightbulb, DollarSign, Target } from "lucide-react"
 import Link from "next/link"
 import { ChatBot } from "@/components/chat-bot"
+import Image from"next/image"
 
 export function LandingPage() {
   const [email, setEmail] = useState("")
@@ -123,7 +124,7 @@ export function LandingPage() {
 
             <p className="text-xl text-gray-600 mb-8 max-w-2xl mx-auto">
               Connect with investors, get expert mentorship, and turn your startup idea into a funded reality. Join the
-              world's most supportive entrepreneurship community.
+              world&apos;s most supportive entrepreneurship community.
             </p>
 
             <div className="flex flex-col sm:flex-row gap-4 justify-center mb-12">
@@ -269,12 +270,14 @@ export function LandingPage() {
                       <Star key={i} className="w-5 h-5 text-yellow-400 fill-current" />
                     ))}
                   </div>
-                  <p className="text-gray-600 mb-6">"{testimonial.content}"</p>
+                  <p className="text-gray-600 mb-6">&quot;{testimonial.content}&quot;</p>
                   <div className="flex items-center">
-                    <img
+                    <Image
                       src={testimonial.avatar || "/placeholder.svg"}
                       alt={testimonial.name}
-                      className="w-12 h-12 rounded-full mr-4"
+                      width={48}
+                      height={48}
+                      className="w-12 h-12 rounded-full mr-4 object-cover"
                     />
                     <div>
                       <div className="font-semibold">{testimonial.name}</div>
@@ -343,7 +346,7 @@ export function LandingPage() {
                 <span className="text-xl font-bold">VentureVerse</span>
               </div>
               <p className="text-gray-400 mb-4">
-                Fueling global dreams, one idea at a time. Connect, grow, and succeed with the world's entrepreneurship
+                Fueling global dreams, one idea at a time. Connect, grow, and succeed with the world&apos;s entrepreneurship
                 community.
               </p>
             </div>

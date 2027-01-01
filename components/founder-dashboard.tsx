@@ -27,6 +27,7 @@ import {
 } from "lucide-react"
 import Link from "next/link"
 import { ChatBot } from "@/components/chat-bot"
+import type { LucideIcon } from "lucide-react"
 
 interface Idea {
   id: string
@@ -47,7 +48,7 @@ interface Achievement {
   id: string
   title: string
   description: string
-  icon: any
+  icon: LucideIcon
   earned: boolean
   xp: number
 }
